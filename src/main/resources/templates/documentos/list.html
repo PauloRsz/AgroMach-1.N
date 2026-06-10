@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Documentos Fazenda', ~{::content})}">
+<body>
+<th:block th:fragment="content">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h5 class="fw-semibold mb-0"><i class="bi bi-file-earmark-text text-info me-2"></i>Documentos Fazenda</h5>
+        </div>
+        <div class="col-md-4 text-end">
+            <a th:href="@{/documentos/new}" class="btn btn-agro btn-sm"><i class="bi bi-plus-lg me-1"></i>Novo Documento</a>
+        </div>
+    </div>
+    <div class="card p-4">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Fazenda</th>
+                        <th>CNPJ</th>
+                        <th>Inscrição Estadual</th>
+                        <th class="text-end">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:if="${#lists.isEmpty(documentos)}">
+                        <td colspan="4" class="text-center text-muted">Nenhum documento cadastrado.</td>
+                    </tr>
+                    <tr th:each="documento : ${documentos}">
+                        <td th:text="${documento.fazendaNome}">Fazenda</td>
+                        <td th:text="${documento.cnpj}">00.000.000/0000-00</td>
+                        <td th:text="${documento.inscricaoEstadual}">000000000</td>
+                        <td class="text-end">
+                            <a th:href="@{/documentos/{id}/edit(id=${documento.id})}" class="btn btn-outline-secondary btn-sm me-1"><i class="bi bi-pencil"></i></a>
+                            <form th:action="@{/documentos/{id}/delete(id=${documento.id})}" method="post" class="d-inline" onsubmit="return confirm('Excluir este documento?')">
+                                <button type="submit" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i></button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</th:block>
+</body>
+</html>

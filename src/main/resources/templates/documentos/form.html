@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(${documento.id == null ? 'Novo Documento Fazenda' : 'Editar Documento Fazenda'}, ~{::content})}">
+<body>
+<th:block th:fragment="content">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="card p-4">
+                <h6 class="fw-semibold mb-4" th:text="${documento.id == null ? 'Novo Documento Fazenda' : 'Editar Documento Fazenda'}">Documento Fazenda</h6>
+                <form th:action="@{/documentos/save}" method="post">
+                    <input type="hidden" name="id" th:value="${documento.id}"/>
+
+                    <div class="mb-3">
+                        <label class="form-label">Fazenda <span class="text-danger">*</span></label>
+                        <select name="fazendaId" class="form-select" required>
+                            <option value="">Selecione...</option>
+                            <option th:each="fazenda : ${fazendas}"
+                                    th:value="${fazenda.id}"
+                                    th:text="${fazenda.nome}"
+                                    th:selected="${fazenda.id == documento.fazendaId}"></option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">CNPJ <span class="text-danger">*</span></label>
+                        <input type="text" name="cnpj" class="form-control" th:value="${documento.cnpj}" placeholder="00.000.000/0000-00" required/>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Inscrição Estadual <span class="text-danger">*</span></label>
+                        <input type="text" name="inscricaoEstadual" class="form-control" th:value="${documento.inscricaoEstadual}" placeholder="Inscrição Estadual" required/>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-agro"><i class="bi bi-floppy me-1"></i>Salvar</button>
+                        <a th:href="@{/documentos}" class="btn btn-outline-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</th:block>
+</body>
+</html>
